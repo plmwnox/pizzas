@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzaria Sabor da Itália | Pedidos Online e Delivery</title>
+    <!-- Inclui Tailwind CSS para estilização rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte Inter como padrão */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+        /* Cor de destaque da Pizzaria: Vermelho Italiano VIBRANTE */
+        .color-primary {
+            background-color: #c62828; /* Vermelho mais vivo (Bandeira da Itália) */
+        }
+        .text-primary {
+            color: #c62828;
+        }
+        /* Cor secundária (Verde Italiano) */
+        .color-secondary {
+            background-color: #388e3c;
+        }
+        /* Estilo para a seção de pizzas */
+        .pizza-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #ddd;
+        }
+        .pizza-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        /* Estilo para o botão de pedido principal */
+        .btn-pedido {
+            background-color: #ffb300; /* Amarelo/Dourado de destaque */
+            color: #333;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .btn-pedido:hover {
+            background-color: #ffc107;
+            transform: scale(1.02);
+        }
+        /* Estilo para simular o mapa */
+        .map-placeholder {
+            background-color: #e0e0e0;
+            border: 1px solid #ccc;
+            height: 300px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            border-radius: 0.75rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Cabeçalho (Fixo no topo em telas grandes) -->
+    <header class="color-primary text-white p-4 shadow-xl sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-3xl font-bold tracking-wider flex items-center">
+                <span class="mr-2">🍕</span> SABOR DA ITÁLIA
+            </h1>
+            <nav class="hidden md:flex space-x-6 text-lg">
+                <a href="#cardapio" class="hover:underline">Cardápio</a>
+                <a href="#delivery" class="hover:underline">Delivery</a>
+                <a href="#sobre" class="hover:underline">Sobre Nós</a>
+                <a href="#localizacao" class="hover:underline">Localização</a>
+            </nav>
+            <button id="cart-button" class="bg-white text-primary px-4 py-2 rounded-full font-semibold hover:bg-gray-100 transition duration-150 shadow-md">
+                Meu Pedido (0)
+            </button>
+        </div>
+    </header>
+
+    <!-- Seção de Chamada Principal (Hero) -->
+    <!-- Nota: A imagem de fundo é um placeholder genérico. -->
+    <section class="color-primary text-white py-16 md:py-28 text-center bg-cover bg-center" style="background-image: url('https://placehold.co/1200x400/800000/ffffff?text=Fundo+Italiano+Clássico');">
+        <div class="max-w-4xl mx-auto px-4 bg-black bg-opacity-30 p-6 rounded-xl">
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Autêntico Sabor da Itália</h2>
+            <p class="text-xl md:text-2xl mb-8 opacity-95">Peça a sua fatia da tradição com ingredientes frescos e massa artesanal.</p>
+            <a href="#cardapio" class="btn-pedido inline-block text-gray-900 text-xl font-bold px-10 py-4 rounded-full uppercase tracking-wider shadow-lg transform transition duration-300 hover:scale-105">
+                FAÇA SEU PEDIDO AGORA &rarr;
+            </a>
+        </div>
+    </section>
+
+    <!-- Seção Delivery e Personalização (Destaque) -->
+    <section id="delivery" class="py-16 md:py-20 bg-gray-100">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <h3 class="text-4xl font-bold mb-4 text-primary">Delivery: Rápido e Personalizado</h3>
+            <p class="text-xl text-gray-600 mb-10 max-w-3xl mx-auto">
+                Tudo o que você espera de uma autêntica pizzaria: personalização total e acompanhamento em tempo real!
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-6 text-left">
+                <!-- Passo 1: Personalização -->
+                <div class="p-6 bg-white rounded-xl shadow-lg border-t-4 border-primary pizza-card">
+                    <h4 class="text-2xl font-bold mb-3 flex items-center text-gray-800">
+                        <span class="text-primary mr-2 text-3xl font-extrabold">1.</span> Monte Sua Pizza
+                    </h4>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2">
+                        <li>**Tamanho:** P, M, G, Família.</li>
+                        <li>**Borda:** Recheada com Catupiry, Cheddar ou tradicional.</li>
+                        <li>Opção **Meia-a-Meia** para dois sabores diferentes.</li>
+                        <li>Adicione **Ingredientes Premium** extras.</li>
+                    </ul>
+                </div>
+                
+                <!-- Passo 2: Pagamento Flexível -->
+                <div class="p-6 bg-white rounded-xl shadow-lg border-t-4 border-primary pizza-card">
+                    <h4 class="text-2xl font-bold mb-3 flex items-center text-gray-800">
+                        <span class="text-primary mr-2 text-3xl font-extrabold">2.</span> Pagamento Prático
+                    </h4>
+                    <p class="text-gray-600 mb-4">Escolha a melhor forma de pagar, sem complicação:</p>
+                    <ul class="list-disc list-inside font-medium space-y-2">
+                        <li>Cartão de Crédito/Débito (Máquina ou Online)</li>
+                        <li>**PIX** (Com chave automática)</li>
+                        <li>Dinheiro (Solicite o troco)</li>
+                    </ul>
+                </div>
+
+                <!-- Passo 3: Acompanhamento em Tempo Real -->
+                <div class="p-6 bg-white rounded-xl shadow-lg border-t-4 border-primary pizza-card">
+                    <h4 class="text-2xl font-bold mb-3 flex items-center text-gray-800">
+                        <span class="text-primary mr-2 text-3xl font-extrabold">3.</span> Acompanhe a Entrega
+                    </h4>
+                    <p class="text-gray-600 mb-4">Veja onde sua pizza está em cada etapa:</p>
+                    <ul class="font-medium text-green-600 space-y-2">
+                        <li>**✅ Pedido Confirmado**</li>
+                        <li>**🧑‍🍳 Preparando a Massa**</li>
+                        <li>**🔥 Saindo do Forno**</li>
+                        <li>**🛵 Saiu para Entrega!**</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Botão repetido para conveniência -->
+            <button class="btn-pedido mt-10 text-xl font-bold px-12 py-5 rounded-full uppercase tracking-wider shadow-lg">
+                Ver o Cardápio e Começar
+            </button>
+
+        </div>
+    </section>
+
+    <!-- Seção de Cardápio -->
+    <section id="cardapio" class="py-16 md:py-20">
+        <div class="max-w-6xl mx-auto px-4">
+            <h3 class="text-4xl font-bold text-gray-800 mb-10 text-center">Nosso Cardápio Tradicional Italiano</h3>
+            
+            <div id="cardapio-content">
+                <!-- Cardápio Clássicas -->
+                <h4 class="text-3xl font-extrabold text-primary mb-6 mt-8 border-b-2 border-secondary pb-2">🏆 Clássicas da Casa</h4>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Calabresa -->
+                    <div class="p-4 bg-white rounded-xl shadow-md pizza-card" data-pizza-name="Calabresa">
+                        <img src="https://placehold.co/400x200/c62828/ffffff?text=Calabresa" alt="Imagem de Pizza Calabresa Clássica" class="rounded-t-xl mb-3 w-full h-48 object-cover">
+                        <h5 class="text-xl font-bold mb-1">1. Calabresa</h5>
+                        <p class="text-sm text-gray-600">Linguiça calabresa fatiada, muçarela, anéis de cebola fresca e azeitona preta.</p>
+                        <button class="mt-3 color-secondary text-white px-4 py-2 rounded-full hover:bg-green-700 transition add-to-cart">Adicionar ao Carrinho</button>
+                    </div>
+                    <!-- Muçarela -->
+                    <div class="p-4 bg-white rounded-xl shadow-md pizza-card" data-pizza-name="Muçarela">
+                        <img src="https://placehold.co/400x200/c62828/ffffff?text=Muçarela" alt="Imagem de Pizza Muçarela Derretida" class="rounded-t-xl mb-3 w-full h-48 object-cover">
+                        <h5 class="text-xl font-bold mb-1">2. Muçarela</h5>
+                        <p class="text-sm text-gray-600">Abundância de queijo muçarela de alta qualidade derretido, finalizado com orégano.</p>
+                        <button class="mt-3 color-secondary text-white px-4 py-2 rounded-full hover:bg-green-700 transition add-to-cart">Adicionar ao Carrinho</button>
+                    </div>
+                    <!-- Portuguesa -->
+                    <div class="p-4 bg-white rounded-xl shadow-md pizza-card" data-pizza-name="Portuguesa">
+                        <img src="https://placehold.co/400x200/c62828/ffffff?text=Portuguesa" alt="Imagem de Pizza Portuguesa com fatias de ovo" class="rounded-t-xl mb-3 w-full h-48 object-cover">
+                        <h5 class="text-xl font-bold mb-1">3. Portuguesa</h5>
+                        <p class="text-sm text-gray-600">Muçarela, presunto, ovo cozido, cebola, azeitonas e um toque de orégano.</p>
+                        <button class="mt-3 color-secondary text-white px-4 py-2 rounded-full hover:bg-green-700 transition add-to-cart">Adicionar ao Carrinho</button>
+                    </div>
+                    <!-- Marguerita (Exemplo de Sabor Italiano Autêntico) -->
+                    <div class="p-4 bg-white rounded-xl shadow-md pizza-card" data-pizza-name="Marguerita">
+                        <img src="https://placehold.co/400x200/388e3c/ffffff?text=Marguerita" alt="Imagem de Pizza Marguerita com Manjericão" class="rounded-t-xl mb-3 w-full h-48 object-cover">
+                        <h5 class="text-xl font-bold mb-1">4. Marguerita (Original)</h5>
+                        <p class="text-sm text-gray-600">Muçarela, tomate fresco, folhas de **manjericão** e um fio de azeite extra virgem.</p>
+                        <button class="mt-3 color-secondary text-white px-4 py-2 rounded-full hover:bg-green-700 transition add-to-cart">Adicionar ao Carrinho</button>
+                    </div>
+                    <!-- Frango com Catupiry -->
+                    <div class="p-4 bg-white rounded-xl shadow-md pizza-card" data-pizza-name="Frango com Catupiry">
+                        <img src="https://placehold.co/400x200/c62828/ffffff?text=Frango+Catupiry" alt="Imagem de Pizza de Frango com Catupiry Cremoso" class="rounded-t-xl mb-3 w-full h-48 object-cover">
+                        <h5 class="text-xl font-bold mb-1">5. Frango com Catupiry</h5>
+                        <p class="text-sm text-gray-600">Frango desfiado temperado, coberto com uma farta e autêntica camada de requeijão cremoso.</p>
+                        <button class="mt-3 color-secondary text-white px-4 py-2 rounded-full hover:bg-green-700 transition add-to-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+                <!-- Entradas e Bebidas -->
+                <h4 class="text-3xl font-extrabold text-primary mb-6 mt-12 border-b-2 border-secondary pb-2">🍽️ Entradas & Bebidas</h4>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Entradas -->
+                    <div class="p-4 bg-white rounded-xl shadow-md" data-pizza-name="Focaccia">
+                        <h5 class="text-xl font-bold mb-1">Focaccia de Azeite</h5>
+                        <p class="text-sm text-gray-600">Pão italiano assado com azeite, alecrim e sal grosso.</p>
+                        <button class="mt-3 color-secondary text-white px-4 py-2 rounded-full hover:bg-green-700 transition add-to-cart">Adicionar ao Carrinho</button>
+                    </div>
+                    <!-- Bebidas -->
+                    <div class="p-4 bg-white rounded-xl shadow-md" data-pizza-name="Refrigerante">
+                        <h5 class="text-xl font-bold mb-1">Refrigerantes 2L</h5>
+                        <p class="text-sm text-gray-600">Diversas opções: Coca-Cola, Guaraná, Fanta.</p>
+                        <button class="mt-3 color-secondary text-white px-4 py-2 rounded-full hover:bg-green-700 transition add-to-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <!-- Seção de Localização e Horário -->
+    <section id="localizacao" class="bg-white py-12 md:py-16">
+        <div class="max-w-6xl mx-auto px-4">
+            <h3 class="text-4xl font-bold text-primary mb-8 text-center">Localização e Horários de Funcionamento</h3>
+            
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <!-- Informações de Contato -->
+                <div class="p-6 bg-gray-50 rounded-xl shadow-md border-l-4 border-secondary">
+                    <p class="text-xl font-semibold mb-4 flex items-center">
+                        <!-- Icone de Localização -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        Endereço para Retirada
+                    </p>
+                    <p class="mb-4">Rua Dr. Miguel Vieira Ferreira, 574 - Vila Olinda</p>
+                    <p class="mb-6">CEP: 18055-160 - Sorocaba/SP</p>
+
+                    <p class="text-xl font-semibold mb-4 flex items-center">
+                        <!-- Icone de Horário -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Horário de Funcionamento
+                    </p>
+                    <p>Terça a Domingo: **18:00h às 23:30h**</p>
+                    <p class="text-red-600 font-medium">Segunda-feira: **Fechado**</p>
+                </div>
+                
+                <!-- Mapa Interativo -->
+                <div class="map-placeholder shadow-lg">
+                    [Placeholder para o Mapa Interativo da Localização]
+                </div>
+            </div>
+
+            <!-- Contato -->
+            <div class="mt-8 text-center p-6 bg-yellow-50 rounded-xl shadow-md border-b-4 border-yellow-500">
+                <p class="text-xl font-semibold mb-2">Contato Rápido:</p>
+                <p class="text-2xl font-bold text-primary">(15) 3222-XXXX (WhatsApp/Telefone)</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Seção Sobre Nós (Placeholder para conteúdo) -->
+     <section id="sobre" class="py-12 md:py-16 bg-gray-200">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h3 class="text-4xl font-bold text-gray-800 mb-6">A Tradição do Sabor da Itália</h3>
+            <p class="text-lg text-gray-700">
+                A Pizzaria **Sabor da Itália** nasceu do sonho de trazer a autêntica culinária napolitana para a sua mesa. Usamos apenas os melhores ingredientes: tomates San Marzano, muçarela de búfala fresca e azeite extra virgem. Nossa massa é de fermentação lenta e assada em forno a lenha, garantindo a crocância perfeita e o sabor inconfundível.
+            </p>
+            <p class="mt-4 text-lg text-gray-700 font-semibold">
+                Venha saborear a verdadeira pizza italiana, feita com paixão e tradição.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- Rodapé -->
+    <footer class="bg-gray-900 text-white p-6 text-center mt-10">
+        <p>&copy; 2025 Pizzaria Sabor da Itália. Todos os direitos reservados. | Um pedacinho da Itália no seu lar.</p>
+    </footer>
+
+    <script>
+        // Variáveis globais para o carrinho de compras (simulado)
+        let cartCount = 0;
+        const cartButton = document.getElementById('cart-button');
+
+        // Função para mostrar um modal simples (substitui alert/confirm)
+        function showModal(message, title) {
+            // Remove qualquer modal existente para evitar sobreposição
+            const existingModal = document.getElementById('customModal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+
+            const modalHtml = `
+                <div id="customModal" class="fixed inset-0 bg-gray-900 bg-opacity-70 flex items-center justify-center z-50 p-4">
+                    <div class="bg-white p-8 rounded-xl shadow-2xl max-w-lg w-full transform transition-all duration-300 scale-100">
+                        <h4 class="text-2xl font-bold mb-4 text-primary border-b pb-2">${title}</h4>
+                        <p class="text-gray-700 mb-8">${message}</p>
+                        <button onclick="document.getElementById('customModal').remove()" class="color-primary text-white px-6 py-3 rounded-full float-right hover:bg-red-700 font-semibold shadow-lg">Fechar</button>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+        }
+
+        // 1. Inicializa listeners para botões de Pedido/Cardápio
+        document.querySelectorAll('.btn-pedido, a[href="#cardapio"]').forEach(el => {
+            el.addEventListener('click', (e) => {
+                // Previne o comportamento padrão de link para botões que não são âncoras internas
+                if (e.currentTarget.tagName === 'BUTTON') {
+                    e.preventDefault();
+                    // Se o carrinho estiver vazio, dá uma mensagem de boas-vindas
+                    if (cartCount === 0) {
+                        showModal('Ótimo! Agora você pode navegar pelo cardápio e usar os botões "Adicionar ao Carrinho" para montar seu pedido!', 'Bem-vindo ao Sabor da Itália!');
+                    } else {
+                        // Se houver itens, pode simular o checkout
+                         showModal('Você já tem itens no carrinho. Clique no botão "Meu Pedido" no canto superior direito para finalizar a compra.', 'Pronto para Finalizar?');
+                    }
+                }
+            });
+        });
+
+        // 2. Listener para o botão do carrinho (canto superior direito)
+        cartButton.addEventListener('click', () => {
+             if (cartCount > 0) {
+                 showModal(`Seu pedido tem ${cartCount} itens. O valor total estimado é R$ ${ (cartCount * 45).toFixed(2).replace('.', ',') }.`, 'Revisão do Carrinho');
+             } else {
+                 showModal('Seu carrinho está vazio! Adicione uma pizza deliciosa para começar seu pedido.', 'Carrinho Vazio');
+             }
+        });
+
+
+        // 3. Simulação de Adição ao Carrinho
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const pizzaName = e.target.closest('.pizza-card').getAttribute('data-pizza-name') || 'Item';
+                cartCount++;
+                cartButton.innerHTML = `Meu Pedido (${cartCount})`;
+                
+                showModal(`${pizzaName} adicionada! Você já tem ${cartCount} itens no carrinho.`, 'Item Adicionado');
+            });
+        });
+    </script>
+</body>
+</html>
